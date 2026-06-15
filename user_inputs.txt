@@ -1,0 +1,26 @@
+Transformational AI: Analyzing Ecommerce Large Datasets for Machine Learning
+Completed by: Marcus Holmgren
+—————————————-
+
+Question 1: The dataset contains a variety of data types structured as follows:
+- **rating**: Numeric values representing product ratings (e.g., 1.0, 3.0, 5.0).
+- **title** & **text**: String columns containing the review titles and full-text comments.
+- **images**: List objects that contain image URLs (empty list `[]` if no images are present).
+- **asin** & **parent_asin**: String identifiers acting as unique product and parent product IDs.
+- **user_id**: String values representing unique customer IDs.
+- **timestamp**: Unix epoch timestamps representing when the review was submitted.
+- **helpful_vote**: Integer values indicating how many helpful votes (thumbs up) the review received.
+- **verified_purchase**: Boolean values indicating whether the purchase was verified (True or False).
+Question 2: Yes, this output aligns with my expectations. It displays the key components of a review, including the rating (user score), title, and text, along with identifiers for the user and the product. The `verified_purchase` column is a boolean indicator; it is `True` if Amazon verified that the reviewer purchased the item on their platform, which helps determine the reliability and authenticity of the review.
+Question 3: To change how the outputs are reflected, we configured three pandas display options:
+1. `display.max_columns` was set to `None` to ensure all columns are displayed.
+2. `display.width` was set to `1000` to allow a wider horizontal layout, preventing line wrapping.
+3. `display.max_colwidth` was set to `50` to limit column text length for better readability.
+Additionally, the `Items_To_Print` variable was set to 10 and passed to `reviews_df.head()`, limiting the output to the first 10 rows and overriding pandas' default display limit.
+Question 4: The primary differences between the two datasets are:
+1. **Missing Values**: The metadata dataset contains many missing (`None` or `NaN`) values in key columns like `price`, `features`, `description`, and `bought_together`.
+2. **Product Attributes**: The metadata dataset focuses on product-specific info (e.g., `main_category`, `description`, `price`, `store`, `categories`, and `details`), whereas the reviews dataset focuses on transaction/user-specific info (e.g., `rating`, `text`, `user_id`, `timestamp`, and `helpful_vote`).
+3. **Identifiers**: Both datasets share the `parent_asin` column, which serves as a common key to join them.
+Question 5: Each data analysis method has its own distinct advantages. The `.info()` method is highly convenient because it provides a quick, structured summary of the DataFrame's dimensions, non-null counts, column names, data types, and memory usage. On the other hand, the `.columns` and `.dtypes` attributes are useful for programmatically filtering or selecting specific columns by name or type during data cleaning and feature engineering for machine learning.
+Question 6: The histogram shows a strongly right-skewed price distribution. The vast majority of highly-rated products (ratings >= 4.5) are priced under $200, with a single outlier priced around $900.
+Question 7: There is no clear linear correlation between price and rating for this subset of highly-rated products. Most of the data points are clustered in the lower-left region (price under $200 with ratings between 4.5 and 5.0). The single high-priced outlier at around $900 has a rating of 5.0, but we would need a larger sample size to draw a definitive conclusion about price-to-rating correlation.
